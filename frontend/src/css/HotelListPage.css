@@ -1,0 +1,21 @@
+.hotel-list-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;   /* CENTRA TUTTO */
+    justify-content: center;
+    padding: 20px;
+}
+
+.hotel-list-container h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.hotel-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    width: 100%;
+    max-width: 1200px;
+}

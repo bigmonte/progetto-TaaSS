@@ -1,0 +1,84 @@
+.travel-card {
+    width: 350px;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease;
+    margin: 0 auto;
+}
+
+.travel-card:hover {
+    transform: translateY(-4px);
+}
+
+.travel-image-container {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+}
+
+.travel-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.travel-content {
+    padding: 20px;
+}
+
+.travel-title {
+    margin: 0 0 15px;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.travel-field {
+    margin-bottom: 12px;
+}
+
+.travel-field label {
+    display: block;
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 3px;
+}
+
+.travel-field p {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.travel-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.edit-btn,
+.delete-btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.edit-btn {
+    background-color: #007bff;
+    color: white;
+}
+
+.delete-btn {
+    background-color: #dc3545;
+    color: white;
+}
+
+.delete-btn:hover {
+    background-color: #b02a37;
+}
