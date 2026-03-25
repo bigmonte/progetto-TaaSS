@@ -1,0 +1,144 @@
+version: "3.9"
+
+services:
+
+  # ============================
+  # DATABASES
+  # ============================
+
+  my-postgres:
+    image: postgres:15
+    container_name: my-postgres
+    environment:
+      POSTGRES_DB: relax_spa
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: taass2526
+    ports:
+      - "5432:5432"
+    volumes:
+      - user_data:/var/lib/postgresql
+    networks:
+      - micro-net
+
+  postgres-preferences:
+    image: postgres:latest
+    container_name: postgres-preferences
+    environment:
+      POSTGRES_DB: preferencesdb
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: taass2526
+    ports:
+      - "5433:5432"
+    volumes:
+      - preferences_data:/var/lib/postgresql
+    networks:
+      - micro-net
+
+  package-db:
+    image: postgres
+    container_name: package-db
+    environment:
+      POSTGRES_DB: package_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5434:5432"
+    volumes:
+      - package_data:/var/lib/postgresql
+    networks:
+      - micro-net
+
+  # ============================
+  # MICROSERVIZI
+  # ============================
+
+  user-service:
+    build: ./user-service
+    container_name: user-service
+    depends_on:
+      - my-postgres
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://my-postgres:5432/relax_spa
+      SPRING_DATASOURCE_USERNAME: user
+      SPRING_DATASOURCE_PASSWORD: taass2526
+    ports:
+      - "8081:8081"
+    networks:
+      - micro-net
+
+  preference-service:
+    build: ./preference-service
+    container_name: preference-service
+    depends_on:
+      - postgres-preferences
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-preferences:5432/preferencesdb
+      SPRING_DATASOURCE_USERNAME: user
+      SPRING_DATASOURCE_PASSWORD: taass2526
+    ports:
+      - "8082:8082"
+    networks:
+      - micro-net
+
+  package-service:
+    build: ./package-service
+    container_name: package-service
+    depends_on:
+      - package-db
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://package-db:5432/package_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+    ports:
+      - "8083:8083"
+    networks:
+      - micro-net
+
+  # ============================
+  # API GATEWAY
+  # ============================
+
+  api-gateway:
+    build: ./API-Getaway
+    container_name: api-gateway
+    depends_on:
+      - user-service
+      - preference-service
+      - package-service
+    ports:
+      - "8080:8080"
+    networks:
+      - micro-net
+
+  # ============================
+  # FRONTEND
+  # ============================
+
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    environment:
+      - REACT_APP_GATEWAY_URL=http://api-gateway:8080
+    ports:
+      - "3000:80"
+    depends_on:
+      - api-gateway
+    networks:
+      - micro-net
+
+# ============================
+# VOLUMI
+# ============================
+
+volumes:
+  user_data:
+  preferences_data:
+  package_data:
+
+# ============================
+# NETWORK
+# ============================
+
+networks:
+  micro-net:
+    driver: bridge
