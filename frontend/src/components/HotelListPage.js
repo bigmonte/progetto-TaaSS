@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import HotelCard from "./HotelCard";
 import "../css/HotelListPage.css";
+import gatewayClient from "../gateway";
 
 export default function HotelListPage() {
 
@@ -11,7 +12,7 @@ export default function HotelListPage() {
     useEffect(() => {
         const fetchHotels = async () => {
             try {
-                const response = await axios.get("/packages/hotel", {
+                const response = await gatewayClient.get("/packages/hotel", {
                     headers: {
                         Authorization: `Bearer ${localStorage.getItem("token")}`
                     }
@@ -30,7 +31,7 @@ export default function HotelListPage() {
     const handleDelete = async (id) => {
         console.log("ID da eliminare:", id);
         try {
-            await axios.delete(
+            await gatewayClient.delete(
                 `/packages/hotel/${id}`,
                 {
                     headers: {

@@ -12,7 +12,7 @@ export default function WellnessListPage() {
     useEffect(() => {
         const fetchWellness = async () => {
             try {
-                const response = await axios.get("/packages/wellness", {
+                const response = await gatewayClient.get("/packages/wellness", {
                     headers: {
                         Authorization: `Bearer ${localStorage.getItem("token")}`
                     }

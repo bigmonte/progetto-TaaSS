@@ -16,12 +16,12 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - user_data:/var/lib/postgresql
+      - user_data:/var/lib/postgresql/data
     networks:
       - micro-net
 
   postgres-preferences:
-    image: postgres:latest
+    image: postgres:15
     container_name: postgres-preferences
     environment:
       POSTGRES_DB: preferencesdb
@@ -30,12 +30,12 @@ services:
     ports:
       - "5433:5432"
     volumes:
-      - preferences_data:/var/lib/postgresql
+      - preferences_data:/var/lib/postgresql/data
     networks:
       - micro-net
 
   package-db:
-    image: postgres
+    image: postgres:15
     container_name: package-db
     environment:
       POSTGRES_DB: package_db
@@ -44,7 +44,7 @@ services:
     ports:
       - "5434:5432"
     volumes:
-      - package_data:/var/lib/postgresql
+      - package_data:/var/lib/postgresql/data
     networks:
       - micro-net
 
@@ -117,8 +117,6 @@ services:
   frontend:
     build: ./frontend
     container_name: frontend
-    environment:
-      - REACT_APP_GATEWAY_URL=http://api-gateway:8080
     ports:
       - "3000:80"
     depends_on:

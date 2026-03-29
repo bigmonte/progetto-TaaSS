@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const gatewayClient = axios.create({
-    baseURL: process.env.REACT_APP_GATEWAY_URL,
+    baseURL: "http://localhost:8080",
     headers: { "Content-Type": "application/json" }
 });
 

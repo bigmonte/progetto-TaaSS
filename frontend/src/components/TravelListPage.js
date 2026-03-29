@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import gatewayClient from "../gateway";
 import TravelCard from "./TravelCard";
 import "../css/TravelListPage.css";
 
@@ -11,7 +12,7 @@ export default function TravelListPage() {
     useEffect(() => {
         const fetchTravels = async () => {
             try {
-                const response = await axios.get("/packages/travel", {
+                const response = await gatewayClient.get("/packages/travel", {
                     headers: {
                         Authorization: `Bearer ${localStorage.getItem("token")}`
                     }

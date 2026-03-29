@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import gatewayClient from "../gateway";
 import axios from "axios";
 import "../css/PreferenceView.css";
 
@@ -15,19 +16,19 @@ export default function PreferenceView() {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const prefRes = await axios.get(
+                const prefRes = await gatewayClient.get(
                     `/preferences/${userId}`,
                     { headers: { Authorization: `Bearer ${token}` } }
                 );
                 setPreference(prefRes.data);
 
-                const hotelRes = await axios.get(
+                const hotelRes = await gatewayClient.get(
                     `/preferences/${userId}/recommended-hotels`,
                     { headers: { Authorization: `Bearer ${token}` } }
                 );
                 setHotels(hotelRes.data);
 
-                const wellnessRes = await axios.get(
+                const wellnessRes = await gatewayClient.get(
                     `/preferences/${userId}/recommended-wellness`,
                     { headers: { Authorization: `Bearer ${token}` } }
                 );
