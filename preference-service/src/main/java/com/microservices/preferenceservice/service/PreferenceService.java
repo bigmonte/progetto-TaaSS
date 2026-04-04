@@ -20,6 +20,4 @@ public interface PreferenceService {
     List<HotelDTO> getRecommendedHotels(Integer userId);
     List<WellnessDTO> getRecommendedWellness(Integer userId);
     RecommendationResponse getRecommendations(Integer userId);
-
-
 }

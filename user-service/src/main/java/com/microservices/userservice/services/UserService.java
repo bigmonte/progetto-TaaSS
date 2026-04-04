@@ -10,6 +10,7 @@ public interface UserService {
     User createUser(UserRegistrationDTO dto);
 
     boolean verifyEmailUser(String emailCheck);
+    User authenticate(String email, String rawPassword);
     void deleteUser(Integer id);
     boolean isValidMail(String validFormat);
     List<UserResponseDTO> getAllUsers();

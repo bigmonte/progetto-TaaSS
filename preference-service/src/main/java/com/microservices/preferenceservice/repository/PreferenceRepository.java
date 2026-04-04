@@ -9,4 +9,3 @@ import java.util.Optional;
 public interface PreferenceRepository extends JpaRepository<Preference, Integer> {
     Optional<Preference> findByUserId(Integer userId);
 }
-

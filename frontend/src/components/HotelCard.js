@@ -23,6 +23,13 @@ export default function HotelCard({ hotel, onDelete }) {
 
     return (
         <div className="hotel-card">
+            <div className="hotel-image-container">
+              <img
+                className="hotel-image"
+                src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80"
+                alt="Hotel"
+              />
+            </div>
 
             <div className="hotel-info">
                 <h2>{hotel.name}</h2>

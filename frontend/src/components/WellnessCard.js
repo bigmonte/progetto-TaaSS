@@ -24,6 +24,11 @@ export default function WellnessCard({ service, onDelete }) {
     return (
         <div className="wellness-card">
             <div className="wellness-image-container">
+            <img
+                className="wellness-image"
+                src="https://images.unsplash.com/photo-1506126613408-eca07ce68773"
+                alt="Immagine benessere"
+            />
             </div>
 
             <div className="wellness-content">

@@ -24,6 +24,11 @@ export default function TravelCard({ travel, onDelete }) {
     return (
         <div className="travel-card">
             <div className="travel-image-container">
+            <img
+                className="wellness-image"
+                src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&q=80"
+                alt="Viaggio in aereo"
+            />
             </div>
 
             <div className="travel-content">

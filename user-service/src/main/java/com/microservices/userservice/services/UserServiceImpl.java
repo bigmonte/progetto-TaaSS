@@ -4,6 +4,7 @@ import com.microservices.userservice.dto.UserRegistrationDTO;
 import com.microservices.userservice.dto.UserResponseDTO;
 import com.microservices.userservice.entities.User;
 import com.microservices.userservice.exceptions.AccountDeletedSuccesfull;
+import com.microservices.userservice.exceptions.InvalidCredentialsException;
 import com.microservices.userservice.exceptions.EmailAlreadyExistException;
 import com.microservices.userservice.exceptions.InvalidEmailException;
 import com.microservices.userservice.exceptions.RequiredFieldException;
@@ -52,13 +53,15 @@ public class UserServiceImpl implements UserService {
         return userRepository.save(user);
     }
 
+    @Override
     public User authenticate(String email, String rawPassword) {
 
         User user = userRepository.findByEmail(email)
-                .orElseThrow(() -> new RuntimeException("Email non trovata"));
+                .orElseThrow(() ->
+                        new InvalidCredentialsException("Credenziali non valide"));
 
         if (!passwordEncoder.matches(rawPassword, user.getPassword())) {
-            throw new RuntimeException("Password errata");
+            throw new InvalidCredentialsException("Credenziali non valide");
         }
 
         return user;
